@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The World Brief | Global Intelligence & Thinking Lab</title>
+<style>
+:root{--bg:#f4f6fa;--panel:#fff;--ink:#182235;--muted:#64748b;--line:#e3e8f0;--blue:#2457c5;--blue2:#eaf0ff;--green:#16845b;--gold:#a66a12;--shadow:0 8px 28px rgba(20,35,65,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#102447,#1f4d88);color:white;padding:30px max(22px,calc((100% - 1180px)/2)) 26px}
+header .eyebrow{font-size:12px;letter-spacing:.15em;text-transform:uppercase;opacity:.8;font-weight:700}
+header h1{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:9px 0}
+header p{max-width:760px;color:#d8e5f7;margin:0}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+nav button{border:1px solid #ffffff50;background:#ffffff12;color:white;border-radius:999px;padding:9px 14px;cursor:pointer;font-weight:650}
+nav button.active,nav button:hover{background:white;color:#17365f}
+main{max-width:1180px;margin:24px auto;padding:0 18px 60px}
+.view{display:none}.view.active{display:block}
+h2{font-size:25px;margin:0 0 6px}h3{font-size:17px;margin:0 0 8px}
+.lead{color:var(--muted);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);min-width:0}
+.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-6{grid-column:span 6}.span-4{grid-column:span 4}
+.stat{font-size:28px;font-weight:800;letter-spacing:-.03em}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}
+.pill{display:inline-block;padding:4px 9px;border-radius:999px;background:var(--blue2);color:var(--blue);font-size:11px;font-weight:750}
+button,.btn{font:inherit}.action{border:0;background:var(--blue);color:white;border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer}.action.secondary{background:#edf1f7;color:#26364f}.action:disabled{opacity:.5;cursor:not-allowed}
+input,textarea,select{width:100%;padding:10px 11px;border:1px solid #cfd8e5;border-radius:9px;background:white;color:var(--ink);font:inherit}
+textarea{min-height:86px;resize:vertical}label{display:block;font-weight:650;font-size:13px;margin:12px 0 5px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+.news-item{padding:13px 0;border-bottom:1px solid var(--line)}.news-item:last-child{border:0}.news-item a{color:#1c4e9a;text-decoration:none;font-weight:700}.news-item a:hover{text-decoration:underline}
+.news-meta{font-size:11px;color:var(--muted);margin-top:4px}.loading{color:var(--muted);padding:15px 0}
+.progress{height:9px;border-radius:99px;background:#e8edf5;overflow:hidden}.progress>div{height:100%;background:var(--green);width:0}
+.check{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #edf0f5}.check input{width:auto;margin-top:5px}.check span{flex:1}
+.day{border:1px solid var(--line);border-radius:12px;padding:13px;margin:10px 0;background:#fff}.day.done{border-color:#8bc7ad;background:#f5fbf7}
+footer{max-width:1180px;margin:auto;padding:0 18px 30px;color:var(--muted);font-size:12px}
+@media(max-width:760px){.span-8,.span-6,.span-4{grid-column:span 12}header{padding:25px 18px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Personal global intelligence & learning workspace</div>
+  <h1>The World Brief</h1>
+  <p>Understand what is happening, why it matters, how developments connect, and what you can do with that understanding.</p>
+  <nav>
+    <button class="active" data-view="home">Daily Brief</button>
+    <button data-view="markets">Markets & Policy</button>
+    <button data-view="countries">Country Study</button>
+    <button data-view="learning">90-Day Thinking Plan</button>
+    <button data-view="journal">Thinking Journal</button>
+    <button data-view="sources">Sources & Method</button>
+  </nav>
+</header>
+<main>
+<section id="home" class="view active">
+  <h2>Today's intelligence desk</h2><p class="lead">A single place to read, question, connect and act. News is fetched when you open or refresh the dashboard.</p>
+  <div class="grid">
+    <div class="card span-4"><div class="small">90-day learning progress</div><div class="stat" id="homeProgress">0%</div><div class="progress"><div id="homeBar"></div></div><p class="small">Track exercises in the learning tab.</p></div>
+    <div class="card span-4"><div class="small">Journal entries</div><div class="stat" id="journalCount">0</div><p class="small">Observations and decisions recorded on this device.</p></div>
+    <div class="card span-4"><div class="small">Today's thinking prompt</div><h3 id="promptTitle">What changed?</h3><p id="promptText" class="muted">Identify one change you noticed. What evidence supports your explanation?</p><button class="action secondary" onclick="showView('journal')">Write an entry</button></div>
+    <div class="card span-8"><div class="row between"><h3>Global headlines</h3><button class="action secondary" onclick="loadNews()">Refresh headlines</button></div><div id="topNews" class="loading">Loading current public news…</div><div class="small">Aggregated from GDELT's public news index. Headlines are not endorsements; verify important claims with original sources.</div></div>
+    <div class="card span-4"><h3>Read the event, not just the headline</h3><ol><li>What exactly happened?</li><li>What is confirmed, and what is interpretation?</li><li>Who is affected and how?</li><li>What are two alternative explanations?</li><li>What would change your mind?</li></ol></div>
+    <div class="card span-12"><h3>Connection of the day</h3><p><b>Example: a surprise central-bank rate increase</b> can influence currency expectations, bond yields, borrowing costs, equity valuations and gold. None of these effects is automatic: markets respond to what was expected, the policy outlook and other news.</p><p class="small">Exercise: choose one current headline and draw four links from it to other areas of the world economy.</p></div>
+  </div>
+</section>
+
+<section id="markets" class="view">
+  <h2>Markets, central banks & macroeconomics</h2><p class="lead">Live headlines and direct primary-source links. This starter version does not display live exchange prices or investment signals.</p>
+  <div class="grid">
+    <div class="card span-6"><h3>Central banks & monetary policy</h3><div id="policyNews" class="loading">Loading…</div></div>
+    <div class="card span-6"><h3>Forex, rates & currencies</h3><div id="forexNews" class="loading">Loading…</div></div>
+    <div class="card span-6"><h3>Gold, energy & commodities</h3><div id="commodityNews" class="loading">Loading…</div></div>
+    <div class="card span-6"><h3>Equities, technology & companies</h3><div id="businessNews" class="loading">Loading…</div></div>
+    <div class="card span-12"><h3>Primary sources to follow</h3><div class="row">
+      <a class="btn" href="https://www.federalreserve.gov/newsevents.htm" target="_blank">Federal Reserve</a>
+      <a class="btn" href="https://www.bankofengland.co.uk/news" target="_blank">Bank of England</a>
+      <a class="btn" href="https://www.ecb.europa.eu/press/html/index.en.html" target="_blank">ECB</a>
+      <a class="btn" href="https://www.rbi.org.in/" target="_blank">RBI</a>
+      <a class="btn" href="https://www.boj.or.jp/en/" target="_blank">Bank of Japan</a>
+      <a class="btn" href="https://www.pbc.gov.cn/en/" target="_blank">People's Bank of China</a>
+      <a class="btn" href="https://www.imf.org/en/News" target="_blank">IMF</a>
+      <a class="btn" href="https://www.bis.org/press/" target="_blank">BIS</a>
+    </div></div>
+  </div>
+</section>
+
+<section id="countries" class="view">
+  <h2>Country learning studio</h2><p class="lead">Study one country over three sessions. The first sample is Singapore; change the country and use the same research framework.</p>
+  <div class="grid">
+    <div class="card span-4"><h3>Choose a country</h3><label for="countryName">Country</label><input id="countryName" value="Singapore"><label for="countryDay">Study session</label><select id="countryDay"><option>Day 1 – Geography, history & society</option><option>Day 2 – Economy, industries & trade</option><option>Day 3 – Geopolitics, strengths & future</option></select><button class="action" style="margin-top:12px" onclick="countrySearch()">Find research</button></div>
+    <div class="card span-8"><h3 id="countryTitle">Singapore – Day 1</h3><div id="countryQuestions"></div><div class="row" style="margin-top:12px"><a id="wikiLink" target="_blank">Country overview</a><a id="dataLink" target="_blank">World Bank country data</a><a id="ourWorldLink" target="_blank">Our World in Data</a></div></div>
+    <div class="card span-12"><h3>Three-day research checklist</h3><div id="countryChecklist"></div></div>
+  </div>
+</section>
+
+<section id="learning" class="view">
+  <h2>Your 90-day thinking programme</h2><p class="lead">A compressed, practical course: 30 minutes a day, six days a week. Complete the tasks and review what changed in your thinking.</p>
+  <div class="card">
+    <div class="row between"><div><div class="small">Overall completion</div><div class="stat" id="learnPercent">0%</div></div><div style="min-width:180px;flex:1"><div class="progress"><div id="learnBar"></div></div><div class="small" id="learnCount">0 of 27 milestones completed</div></div></div>
+  </div>
+  <div class="grid" style="margin-top:16px">
+    <div class="card span-4"><span class="pill">DAYS 1–30</span><h3 style="margin-top:10px">Observe & question</h3><p>Notice details, challenge assumptions, distinguish fact from interpretation.</p><p class="small"><b>Study:</b> The Scout Mindset; Harvard Project Zero thinking routines; TED-Ed critical thinking.</p><a href="https://pz.harvard.edu/thinking-routines" target="_blank">Harvard thinking routines</a><br><a href="https://www.youtube.com/results?search_query=TED-Ed+5+tips+to+improve+your+critical+thinking" target="_blank">TED-Ed video search</a></div>
+    <div class="card span-4"><span class="pill">DAYS 31–60</span><h3 style="margin-top:10px">Analyse & connect</h3><p>Understand causes, feedback loops and links between finance, politics, business and society.</p><p class="small"><b>Study:</b> Thinking, Fast and Slow; OpenLearn systems thinking; Gapminder.</p><a href="https://www.open.edu/openlearn/" target="_blank">OpenLearn courses</a><br><a href="https://www.gapminder.org/" target="_blank">Gapminder</a></div>
+    <div class="card span-4"><span class="pill">DAYS 61–90</span><h3 style="margin-top:10px">Anticipate & act</h3><p>Make forecasts, assess probabilities, decide under uncertainty and learn from outcomes.</p><p class="small"><b>Study:</b> Superforecasting; Thinking in Bets; Good Judgment Open.</p><a href="https://www.gjopen.com/" target="_blank">Good Judgment Open</a></div>
+    <div class="card span-12"><h3>Milestone checklist</h3><div id="milestones"></div></div>
+  </div>
+</section>
+
+<section id="journal" class="view">
+  <h2>Thinking journal</h2><p class="lead">Record what you notice, what you know, what you are assuming and what action follows. Entries are saved only in this browser on this device.</p>
+  <div class="grid">
+    <div class="card span-6"><h3>New journal entry</h3>
+      <label>Date</label><input type="date" id="entryDate">
+      <label>What did I observe?</label><textarea id="observe" placeholder="Describe only what you actually noticed…"></textarea>
+      <label>What do I know for certain?</label><textarea id="facts" placeholder="Evidence, source, direct experience…"></textarea>
+      <label>What am I assuming? What else could explain it?</label><textarea id="assumptions" placeholder="Write at least two alternative explanations…"></textarea>
+      <label>What connections or consequences do I see?</label><textarea id="connections" placeholder="Link it to business, economics, people, history or your work…"></textarea>
+      <label>What action or further investigation is sensible?</label><textarea id="action" placeholder="One practical next step…"></textarea>
+      <button class="action" style="margin-top:12px" onclick="saveEntry()">Save entry</button>
+    </div>
+    <div class="card span-6"><div class="row between"><h3>Previous entries</h3><button class="action secondary" onclick="exportEntries()">Export journal</button></div><div id="entriesList"><p class="muted">No entries yet.</p></div></div>
+  </div>
+</section>
+
+<section id="sources" class="view">
+  <h2>Sources, reliability & how to use this dashboard</h2><p class="lead">Use primary sources for decisions and reputable reporting for context. A headline aggregator is a discovery tool, not proof.</p>
+  <div class="grid">
+    <div class="card span-6"><h3>Economic and global data</h3><p><a href="https://www.imf.org/en/Data" target="_blank">IMF data</a> · <a href="https://data.worldbank.org/" target="_blank">World Bank data</a> · <a href="https://data.oecd.org/" target="_blank">OECD data</a> · <a href="https://ourworldindata.org/" target="_blank">Our World in Data</a> · <a href="https://comtradeplus.un.org/" target="_blank">UN Comtrade</a></p></div>
+    <div class="card span-6"><h3>Business and markets</h3><p><a href="https://www.sec.gov/edgar/search/" target="_blank">US SEC company filings</a> · <a href="https://www.londonstockexchange.com/" target="_blank">London Stock Exchange</a> · <a href="https://www.cmegroup.com/markets.html" target="_blank">CME markets</a> · <a href="https://www.iea.org/" target="_blank">International Energy Agency</a></p></div>
+    <div class="card span-12"><h3>Five rules for informed thinking</h3><ol><li>Separate confirmed facts from commentary, forecasts and speculation.</li><li>Check the date, original source and context before sharing or acting.</li><li>Look for credible evidence that could disprove your first explanation.</li><li>Consider incentives: who benefits, who bears the cost, and what is missing?</li><li>Record uncertainty. Do not turn a plausible scenario into a certainty.</li></ol></div>
+    <div class="card span-12"><h3>Technical limitations of this starter site</h3><p>This is a browser-based prototype. Its headline feed uses the public GDELT DOC API and therefore depends on internet access, browser compatibility and that service's availability. Some environments may block the request. The site does not yet provide a continuously running background service, authenticated data feeds, licensed real-time market prices, alerts, or cloud synchronisation. It does not provide investment advice. Your journal and checklist remain on this device unless you export them.</p></div>
+  </div>
+</section>
+</main>
+<footer>Personal learning tool · Verify important information with original sources · No investment recommendations. Your saved journal data is stored locally in this browser.</footer>
+<script>
+const prompts=[
+["What changed?","Identify one change you noticed. What evidence supports your explanation?"],
+["What am I assuming?","Take a belief you hold today. Which part is directly supported by evidence?"],
+["What else could explain it?","Generate at least two alternative explanations before settling on one."],
+["Who benefits?","For a current event, identify who gains, who loses and who carries the risk."],
+["What happens next?","Write one likely consequence and one less obvious second-order consequence."],
+["What would change my mind?","Name the evidence that would make you revise your current view."]
+];
+const milestones=[
+["Week 1","Start an observation journal","Learn See–Think–Wonder","Analyse three news stories"],
+["Week 2","Practise five-whys analysis","Separate facts and assumptions","Watch a critical-thinking lesson"],
+["Week 3","Identify cognitive biases","Analyse workplace observations","Read selected chapters of The Scout Mindset"],
+["Week 4","Complete first monthly assessment","Write a one-page news analysis"],
+["Weeks 5–6","Study systems thinking","Draw three causal diagrams","Study one country over three sessions"],
+["Weeks 7–8","Study a second country","Analyse central-bank decisions","Complete a systems-thinking assessment"],
+["Weeks 9–10","Begin forecasting","Make six probability-based predictions","Study forecasting methods"],
+["Weeks 11–12","Complete decision exercises","Review earlier predictions","Prepare a final international analysis"]
+];
+let checked=JSON.parse(localStorage.getItem("wb_milestones")||"{}");
+let entries=JSON.parse(localStorage.getItem("wb_entries")||"[]");
+function showView(id){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.view===id));if(id==="markets")loadNews();if(id==="countries")updateCountry();if(id==="journal")renderEntries();window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+function allTasks(){return milestones.flatMap((g,i)=>g.slice(1).map((t,j)=>({group:g[0],task:t,id:i+"-"+j})))}
+function updateProgress(){let all=allTasks(),n=all.filter(t=>checked[t.id]).length,p=Math.round(n/all.length*100);document.getElementById("learnPercent").textContent=p+"%";document.getElementById("learnCount").textContent=n+" of "+all.length+" milestones completed";document.getElementById("learnBar").style.width=p+"%";document.getElementById("homeProgress").textContent=p+"%";document.getElementById("homeBar").style.width=p+"%";document.getElementById("journalCount").textContent=entries.length}
+function renderMilestones(){let root=document.getElementById("milestones");root.innerHTML="";milestones.forEach((g,i)=>{let wrap=document.createElement("div");wrap.className="day";let h=document.createElement("h3");h.textContent=g[0];wrap.appendChild(h);g.slice(1).forEach((t,j)=>{let lab=document.createElement("label");lab.className="check";let cb=document.createElement("input");cb.type="checkbox";cb.checked=!!checked[i+"-"+j];cb.addEventListener("change",()=>{checked[i+"-"+j]=cb.checked;localStorage.setItem("wb_milestones",JSON.stringify(checked));updateProgress()});let span=document.createElement("span");span.textContent=t;lab.append(cb,span);wrap.appendChild(lab)});root.appendChild(wrap)})}
+function renderEntries(){let root=document.getElementById("entriesList");root.innerHTML="";if(!entries.length){root.innerHTML='<p class="muted">No entries yet.</p>';return}entries.slice().reverse().forEach(e=>{let d=document.createElement("div");d.className="news-item";let h=document.createElement("b");h.textContent=e.date+" – "+(e.observe||"Journal entry").slice(0,95);d.appendChild(h);[["Observation",e.observe],["Facts",e.facts],["Assumptions",e.assumptions],["Connections",e.connections],["Action",e.action]].forEach(([k,v])=>{if(v){let p=document.createElement("p");p.innerHTML="<b>"+k+": </b>";let s=document.createElement("span");s.textContent=v;p.appendChild(s);d.appendChild(p)}});root.appendChild(d)})}
+function saveEntry(){let e={date:document.getElementById("entryDate").value||new Date().toISOString().slice(0,10),observe:observe.value,facts:facts.value,assumptions:assumptions.value,connections:connections.value,action:action.value};if(!e.observe&&!e.facts&&!e.assumptions&&!e.connections&&!e.action){alert("Please add at least one observation or note.");return}entries.push(e);localStorage.setItem("wb_entries",JSON.stringify(entries));["observe","facts","assumptions","connections","action"].forEach(id=>document.getElementById(id).value="");renderEntries();updateProgress();alert("Journal entry saved in this browser.")}
+function exportEntries(){let blob=new Blob([JSON.stringify(entries,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="world-brief-thinking-journal.json";a.click();URL.revokeObjectURL(a.href)}
+const countryPrompts=[
+["Geography, history & society",["Where is the country? What are its area, climate, resources and strategic geography?","How did its modern state develop? Identify three turning points in its history.","What are its population, age profile, urbanisation, languages, religions and major social trends?","How is it governed? Who holds power, and what are the major political debates?"]],
+["Economy, industries & trade",["What are GDP, GDP per capita, inflation, unemployment, public debt and income levels?","What are its major exports, imports and trading partners?","Which industries are growing, internationally competitive or under pressure? Why?","What are its currency, central bank priorities, infrastructure strengths and constraints?"]],
+["Geopolitics, strengths & future",["What are its key alliances, rivals and diplomatic priorities?","What are its competitive advantages and structural vulnerabilities?","How might demographics, technology, climate and energy shape its next decade?","What are three plausible scenarios for its future, and what evidence would support each?"]]
+];
+function updateCountry(){let name=document.getElementById("countryName").value.trim()||"Singapore",day=document.getElementById("countryDay").selectedIndex;document.getElementById("countryTitle").textContent=name+" – "+["Day 1: Geography, history & society","Day 2: Economy, industries & trade","Day 3: Geopolitics, strengths & future"][day];document.getElementById("countryQuestions").innerHTML="<ol>"+countryPrompts[day][1].map(x=>"<li>"+x+"</li>").join("")+"</ol>";let q=encodeURIComponent(name);document.getElementById("wikiLink").href="https://en.wikipedia.org/wiki/"+q.replace(/%20/g,"_");document.getElementById("wikiLink").textContent="Wikipedia overview";document.getElementById("dataLink").href="https://data.worldbank.org/country";document.getElementById("ourWorldLink").href="https://ourworldindata.org/search?q="+q;renderCountryChecklist()}
+function countrySearch(){let name=document.getElementById("countryName").value.trim()||"Singapore",day=document.getElementById("countryDay").selectedIndex;let q=encodeURIComponent(name);let query=[name,["geography history demographics political system","GDP industries exports trade economy","geopolitics strategic strengths future outlook"][day]].join(" ");window.open("https://www.google.com/search?q="+encodeURIComponent(query),"_blank")}
+function renderCountryChecklist(){let root=document.getElementById("countryChecklist");root.innerHTML="";countryPrompts.forEach((d,i)=>{let box=document.createElement("div");box.className="day";let h=document.createElement("b");h.textContent="Day "+(i+1)+" – "+d[0];box.appendChild(h);d[1].forEach(x=>{let p=document.createElement("p");p.textContent="• "+x;box.appendChild(p)});root.appendChild(box)})}
+async function gdelt(query){let url="https://api.gdeltproject.org/api/v2/doc/doc?query="+encodeURIComponent(query)+"&mode=ArtList&maxrecords=7&format=json&sort=DateDesc";let r=await fetch(url);if(!r.ok)throw new Error("News service unavailable");let data=await r.json();return data.articles||[]}
+function renderNews(rootId,items){let root=document.getElementById(rootId);root.innerHTML="";if(!items.length){root.textContent="No matching headlines returned. Try refreshing later.";return}items.forEach(item=>{let d=document.createElement("div");d.className="news-item";let a=document.createElement("a");a.href=item.url;a.target="_blank";a.rel="noopener";a.textContent=item.title||"Open article";let meta=document.createElement("div");meta.className="news-meta";meta.textContent=(item.domain||"Source")+(item.seendate?" · "+item.seendate:"");d.append(a,meta);root.appendChild(d)})}
+async function loadNews(){let groups=[["topNews","(central bank OR geopolitics OR economy OR trade OR business OR markets)"],["policyNews","(Federal Reserve OR European Central Bank OR Bank of England OR Reserve Bank of India OR central bank)"],["forexNews","(forex OR currency OR exchange rate OR bond yields)"],["commodityNews","(gold price OR oil prices OR copper OR commodities OR energy market)"],["businessNews","(Nvidia OR Bosch OR corporate earnings OR CEO resignation OR technology industry)"]];for(let [id] of groups)document.getElementById(id).innerHTML='<div class="loading">Loading headlines…</div>';await Promise.all(groups.map(async([id,q])=>{try{renderNews(id,await gdelt(q))}catch(e){document.getElementById(id).innerHTML='<p class="muted">Could not load this feed right now. Check your internet connection or use the primary-source links below.</p>'}}))}
+document.getElementById("countryName").addEventListener("input",updateCountry);document.getElementById("countryDay").addEventListener("change",updateCountry);
+document.getElementById("entryDate").value=new Date().toISOString().slice(0,10);
+let p=prompts[Math.floor((Date.now()/86400000)%prompts.length)];promptTitle.textContent=p[0];promptText.textContent=p[1];
+renderMilestones();renderEntries();updateProgress();updateCountry();loadNews();
+</script>
+</body>
+</html>
