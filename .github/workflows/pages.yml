@@ -1,4 +1,5 @@
 name: Deploy World Brief to GitHub Pages
+# Re-run deployment after Pages source was enabled in repository settings.
 
 on:
   push:
