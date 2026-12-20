@@ -1,0 +1,129 @@
+{
+  "updated_at": "2026-12-20T15:49:08.394647+00:00",
+  "provider": "Yahoo Finance chart data; Google News RSS",
+  "indices": [
+    {
+      "name": "S&P 500",
+      "ticker": "^GSPC",
+      "price": 7301.3301,
+      "change_pct": 1.46,
+      "currency": "USD"
+    },
+    {
+      "name": "Dow Jones",
+      "ticker": "^DJI",
+      "price": 49574.6289,
+      "change_pct": 1.23,
+      "currency": "USD"
+    },
+    {
+      "name": "Nasdaq Composite",
+      "ticker": "^IXIC",
+      "price": 24888.1797,
+      "change_pct": 1.92,
+      "currency": "USD"
+    },
+    {
+      "name": "FTSE 100",
+      "ticker": "^FTSE",
+      "price": 10684.7998,
+      "change_pct": 0.84,
+      "currency": "GBP"
+    },
+    {
+      "name": "DAX",
+      "ticker": "^GDAXI",
+      "price": 25464.8809,
+      "change_pct": 1.15,
+      "currency": "EUR"
+    },
+    {
+      "name": "CAC 40",
+      "ticker": "^FCHI",
+      "price": 8154.3101,
+      "change_pct": 0.99,
+      "currency": "EUR"
+    },
+    {
+      "name": "Nikkei 225",
+      "ticker": "^N225",
+      "price": 60482.3516,
+      "change_pct": 1.2,
+      "currency": "JPY"
+    },
+    {
+      "name": "Hang Seng",
+      "ticker": "^HSI",
+      "price": 22006.6406,
+      "change_pct": 0.61,
+      "currency": "HKD"
+    },
+    {
+      "name": "Sensex",
+      "ticker": "^BSESN",
+      "price": 83654.3984,
+      "change_pct": 0.08,
+      "currency": "INR"
+    },
+    {
+      "name": "Nifty 50",
+      "ticker": "^NSEI",
+      "price": 25728.5508,
+      "change_pct": 0.27,
+      "currency": "INR"
+    }
+  ],
+  "fx": [
+    {
+      "name": "GBP/USD",
+      "ticker": "GBPUSD=X",
+      "price": 1.2772,
+      "change_pct": -0.16,
+      "currency": "USD"
+    },
+    {
+      "name": "EUR/USD",
+      "ticker": "EURUSD=X",
+      "price": 1.0669,
+      "change_pct": -0.58,
+      "currency": "USD"
+    },
+    {
+      "name": "USD/INR",
+      "ticker": "INR=X",
+      "price": 92.31,
+      "change_pct": 0.02,
+      "currency": "INR"
+    },
+    {
+      "name": "GBP/INR",
+      "ticker": "GBPINR=X",
+      "price": 117.8891,
+      "change_pct": -0.15,
+      "currency": "INR"
+    }
+  ],
+  "commodities": [
+    {
+      "name": "Gold (futures)",
+      "ticker": "GC=F",
+      "price": 3677.8999,
+      "change_pct": -1.52,
+      "currency": "USD"
+    },
+    {
+      "name": "Silver (futures)",
+      "ticker": "SI=F",
+      "price": 43.139,
+      "change_pct": -0.42,
+      "currency": "USD"
+    },
+    {
+      "name": "WTI crude (futures)",
+      "ticker": "CL=F",
+      "price": 80.69,
+      "change_pct": -1.01,
+      "currency": "USD"
+    }
+  ]
+}
